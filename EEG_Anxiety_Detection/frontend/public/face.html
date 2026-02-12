@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Anxiety Detection</title>
+  <link rel="stylesheet" href="src/css/dashboard.css">
+  <style>
+    .detector-wrapper { max-width: 1000px; margin: 0 auto; }
+    
+    .tab-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+    
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-weight: 600;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+      font-size: 1rem;
+    }
+    
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+    
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    .video-section { background: var(--card-bg); border: 2px solid var(--border-color); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; }
+    #video { width: 100%; max-width: 600px; height: auto; border-radius: 12px; background: #000; margin-bottom: 1.5rem; display: block; }
+    
+    .image-upload-area {
+      border: 3px dashed var(--primary);
+      border-radius: 16px;
+      padding: 3rem;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(102, 126, 234, 0.05);
+      transition: all 0.3s;
+      margin-bottom: 1.5rem;
+    }
+    
+    .image-upload-area:hover {
+      border-color: var(--accent);
+      background: rgba(240, 147, 251, 0.1);
+    }
+    
+    .image-upload-area.dragover {
+      border-color: var(--accent);
+      background: rgba(240, 147, 251, 0.15);
+      transform: scale(1.02);
+    }
+    
+    .upload-icon { font-size: 3rem; margin-bottom: 1rem; }
+    #imageInput { display: none; }
+    
+    .image-preview {
+      max-width: 400px;
+      margin: 1.5rem auto;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .image-preview img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .controls { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+    
+    .emotion-result {
+      background: rgba(102, 126, 234, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+    }
+    
+    .emotion-result:hover {
+      border-color: var(--accent);
+      background: rgba(240, 147, 251, 0.1);
+    }
+    
+    .emotion-name { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 600; }
+    .emotion-bar { background: var(--border-color); height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 0.5rem; }
+    .emotion-fill { background: linear-gradient(90deg, var(--primary), var(--accent)); height: 100%; border-radius: 4px; transition: width 0.3s; }
+    .emotion-percent { text-align: right; font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; }
+    
+    .anxiety-display {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    
+    .anxiety-level {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .anxiety-status {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+    
+    .anxiety-badge {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0.5rem;
+    }
+    
+    .anxiety-low {
+      background: rgba(74, 222, 128, 0.2);
+      color: #4ade80;
+      border: 2px solid #4ade80;
+    }
+    
+    .anxiety-medium {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fbbf24;
+      border: 2px solid #fbbf24;
+    }
+    
+    .anxiety-high {
+      background: rgba(248, 113, 113, 0.2);
+      color: #f87171;
+      border: 2px solid #f87171;
+    }
+    
+    .result-summary {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+    
+    .summary-label { color: var(--text-secondary); font-weight: 500; }
+    .summary-value { color: var(--text-primary); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="bar-content">
+      <div class="logo-section">
+        <div class="floating-logo">🧠</div>
+        <h1 class="title">EEG Anxiety Detection</h1>
+      </div>
+      <div class="bar-actions">
+        <a href="/" class="action-link">Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <div class="detector-wrapper">
+      <!-- Page Header -->
+      <header class="page-header" style="text-align: center; margin-top: 2rem; margin-bottom: 2rem;">
+        <h2 style="font-size: 2rem; margin: 0 0 0.5rem 0;">👤 Face Anxiety Detection</h2>
+        <p style="color: var(--text-secondary); margin: 0;">Analyze anxiety levels from facial expressions in real-time</p>
+      </header>
+
+      <!-- Tab Buttons -->
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="camera">📷 Live Camera</button>
+        <button class="tab-btn" data-tab="upload">📤 Upload Image</button>
+      </div>
+
+      <!-- Camera Tab -->
+      <div class="tab-content active" id="camera-tab">
+        <section class="video-section">
+          <video id="video" autoplay playsinline></video>
+          <div class="controls">
+            <button id="start-btn" class="btn">📷 Start Camera</button>
+            <button id="stop-btn" class="btn" disabled style="opacity: 0.5;">⏹️ Stop Camera</button>
+          </div>
+        </section>
+
+        <div id="camera-results" style="display: none;">
+          <h3 style="margin-bottom: 1.5rem; font-size: 1.3rem;">
+            <span style="background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+              📊 Analysis Results
+            </span>
+          </h3>
+          <div class="results-grid" id="emotionsGrid"></div>
+          <div class="anxiety-display">
+            <div class="anxiety-level" id="anxietyLevel">--</div>
+            <div class="anxiety-status" id="anxietyStatus">Analyzing...</div>
+            <div id="anxietyBadges"></div>
+          </div>
+          <div class="result-summary">
+            <div class="summary-row">
+              <span class="summary-label">Faces Detected:</span>
+              <span class="summary-value" id="facesDetected">--</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Dominant Emotion:</span>
+              <span class="summary-value" id="dominantEmotion">--</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Confidence:</span>
+              <span class="summary-value" id="confidence">--</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Status:</span>
+              <span class="summary-value" id="analysisStatus">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Tab -->
+      <div class="tab-content" id="upload-tab">
+        <section class="video-section">
+          <div id="imageUploadArea" class="image-upload-area">
+            <div class="upload-icon">🖼️</div>
+            <h3>Drag and drop image here</h3>
+            <p style="color: var(--text-secondary); margin: 0.5rem 0;">or click to browse</p>
+            <button type="button" class="btn" id="browseImageBtn" style="margin-top: 1rem;">Browse Image</button>
+            <input type="file" id="imageInput" accept="image/*">
+          </div>
+
+          <div id="imagePreview" class="image-preview" style="display: none;">
+            <img id="previewImg" src="" alt="Preview">
+          </div>
+
+          <div class="controls" id="uploadControls" style="display: none;">
+            <button id="analyzeImageBtn" class="btn">🔍 Analyze Image</button>
+            <button id="clearImageBtn" class="btn" style="background: var(--border-color); color: var(--text-secondary);">Clear</button>
+          </div>
+
+          <div id="upload-results" style="display: none;">
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem; font-size: 1.3rem;">
+              <span style="background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                📊 Image Analysis Results
+              </span>
+            </h3>
+            <div class="results-grid" id="imageEmotionsGrid"></div>
+            <div class="anxiety-display">
+              <div class="anxiety-level" id="imageAnxietyLevel">--</div>
+              <div class="anxiety-status" id="imageAnxietyStatus">Analyzed</div>
+              <div id="imageAnxietyBadges"></div>
+            </div>
+            <div class="result-summary">
+              <div class="summary-row">
+                <span class="summary-label">Faces Detected:</span>
+                <span class="summary-value" id="imageFacesDetected">--</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Dominant Emotion:</span>
+                <span class="summary-value" id="imageDominantEmotion">--</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Confidence:</span>
+                <span class="summary-value" id="imageConfidence">--</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Status:</span>
+                <span class="summary-value" id="imageAnalysisStatus">--</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 EEG Anxiety Detection System. All rights reserved.</p>
+  </footer>
+
+  <script src="src/js/face.js"></script>
+</body>
+</html>

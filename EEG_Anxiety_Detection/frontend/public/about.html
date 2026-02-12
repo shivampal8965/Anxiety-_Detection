@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - EEG Anxiety Detection</title>
+  <link rel="stylesheet" href="src/css/dashboard.css">
+  <style>
+    .content-section {
+      width: 100%;
+      max-width: 800px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .content-section h3 {
+      font-size: 1.3rem;
+      margin-top: 0;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .content-section p {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .feature-card {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="bar-content">
+      <div class="logo-section">
+        <div class="floating-logo">🧠</div>
+        <h1 class="title">EEG Anxiety Detection</h1>
+      </div>
+      <div class="bar-actions">
+        <a href="/" class="action-link">Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <div class="detector-wrapper">
+      <!-- Page Header -->
+      <header class="page-header" style="text-align: center; margin-top: 2rem;">
+        <h2 style="font-size: 2rem; margin: 0 0 0.5rem 0;">ℹ️ About This System</h2>
+        <p style="color: var(--text-secondary); margin: 0;">Learn about our anxiety detection technology</p>
+      </header>
+
+      <!-- Project Overview -->
+      <div class="content-section">
+        <h3>📊 Project Overview</h3>
+        <p>
+          The EEG Anxiety Detection System is an advanced application that uses machine learning and real-time biometric data to detect and analyze anxiety levels. Our system integrates multiple modalities for comprehensive anxiety assessment.
+        </p>
+      </div>
+
+      <!-- Detection Methods -->
+      <div class="content-section">
+        <h3>🔍 Detection Methods</h3>
+        <p>Our system utilizes three primary methods for anxiety detection:</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">👤</div>
+            <div class="feature-name">Facial Expression</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎤</div>
+            <div class="feature-name">Voice Analysis</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧬</div>
+            <div class="feature-name">EEG Data</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technology Stack -->
+      <div class="content-section">
+        <h3>⚙️ Technology Stack</h3>
+        <p>Built with cutting-edge machine learning frameworks:</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🐍</div>
+            <div class="feature-name">Python</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <div class="feature-name">TensorFlow</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📹</div>
+            <div class="feature-name">OpenCV</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎵</div>
+            <div class="feature-name">Librosa</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="content-section">
+        <h3>🚀 How It Works</h3>
+        <p>
+          1. <strong>Data Collection:</strong> Real-time collection from camera, microphone, or EEG sensors<br>
+          2. <strong>Feature Extraction:</strong> Advanced preprocessing and feature engineering<br>
+          3. <strong>Model Inference:</strong> CNN-LSTM neural networks analyze patterns<br>
+          4. <strong>Anxiety Assessment:</strong> Multi-modal fusion generates anxiety scores<br>
+          5. <strong>Results Display:</strong> Visualizations and detailed metrics provided
+        </p>
+      </div>
+
+      <!-- Key Features -->
+      <div class="content-section">
+        <h3>✨ Key Features</h3>
+        <p>
+          ✓ Real-time detection with instant feedback<br>
+          ✓ Multi-modal anxiety assessment<br>
+          ✓ High accuracy with deep learning models<br>
+          ✓ Secure data processing and storage<br>
+          ✓ User-friendly web interface<br>
+          ✓ Historical analysis and trend tracking
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 EEG Anxiety Detection System. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualization - EEG Anxiety Detection</title>
+  <link rel="stylesheet" href="src/css/dashboard.css">
+  <style>
+    .chart-container {
+      width: 100%;
+      max-width: 1000px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .chart-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0 0 1.5rem 0;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: auto !important;
+      border-radius: 8px;
+    }
+
+    .chart-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .controls-section {
+      width: 100%;
+      max-width: 1000px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .control-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .control-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .control-group select,
+    .control-group input {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--border);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .control-group select:focus,
+    .control-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(240, 147, 251, 0.1);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn.secondary {
+      background: var(--border);
+      color: var(--text-primary);
+    }
+
+    .empty-message {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="bar-content">
+      <div class="logo-section">
+        <div class="floating-logo">🧠</div>
+        <h1 class="title">EEG Anxiety Detection</h1>
+      </div>
+      <div class="bar-actions">
+        <a href="/" class="action-link">Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <div class="detector-wrapper">
+      <!-- Page Header -->
+      <header class="page-header" style="text-align: center; margin-top: 2rem;">
+        <h2 style="font-size: 2rem; margin: 0 0 0.5rem 0;">📊 Data Visualization</h2>
+        <p style="color: var(--text-secondary); margin: 0;">Visualize anxiety trends and patterns</p>
+      </header>
+
+      <!-- Controls Section -->
+      <div class="controls-section">
+        <h3 style="margin-top: 0; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+          ⚙️ Chart Options
+        </h3>
+        <div class="control-group">
+          <label for="chart-type">Chart Type:</label>
+          <select id="chart-type">
+            <option value="line">Line Chart - Anxiety Trend</option>
+            <option value="bar">Bar Chart - Detection Methods</option>
+            <option value="area">Area Chart - Confidence Distribution</option>
+          </select>
+        </div>
+        <div class="button-group">
+          <button class="btn" id="refresh-btn">Refresh Data</button>
+          <button class="btn secondary" id="export-btn">Export CSV</button>
+        </div>
+      </div>
+
+      <!-- Chart Container -->
+      <div class="chart-container">
+        <h3 class="chart-title">Anxiety Level Analysis</h3>
+        <canvas id="chart" width="800" height="300"></canvas>
+      </div>
+
+      <!-- Statistics -->
+      <div class="chart-container">
+        <h3 class="chart-title">📈 Statistics</h3>
+        <div class="chart-stats">
+          <div class="stat-box">
+            <div class="stat-label">Total Analyses</div>
+            <div class="stat-value" id="total-analyses">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Average Anxiety</div>
+            <div class="stat-value" id="avg-anxiety">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Peak Anxiety</div>
+            <div class="stat-value" id="peak-anxiety">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Min Anxiety</div>
+            <div class="stat-value" id="min-anxiety">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 EEG Anxiety Detection System. All rights reserved.</p>
+  </footer>
+
+  <script src="src/js/visualize.js"></script>
+</body>
+</html>

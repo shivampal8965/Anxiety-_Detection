@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  app:
+    build: ./docker
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app/backend:ro
+      - ./frontend/public:/app/frontend/public:ro
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped

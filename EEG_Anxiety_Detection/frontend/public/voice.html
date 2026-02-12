@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Anxiety Detection</title>
+  <link rel="stylesheet" href="src/css/dashboard.css">
+  <style>
+    .detector-wrapper { max-width: 900px; margin: 0 auto; }
+    .recorder-section { background: var(--card-bg); border: 2px solid var(--border-color); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; text-align: center; }
+    .recording-indicator { width: 12px; height: 12px; background: #f87171; border-radius: 50%; display: inline-block; animation: pulse 1s infinite; margin-right: 0.5rem; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .waveform-container { background: var(--border-color); height: 150px; border-radius: 12px; margin: 1.5rem 0; overflow: hidden; }
+    #waveform { width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: space-around; gap: 2px; padding: 10px 5px; }
+    .wave-bar { background: linear-gradient(180deg, var(--primary), var(--accent)); border-radius: 2px; flex: 1; min-width: 2px; }
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .result-item { background: rgba(102, 126, 234, 0.05); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center; }
+    .result-label { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem; }
+    .result-value { font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .controls { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-content">
+      <div class="brand">
+        <span class="brand-icon">🧠</span>
+        <h1>Voice Detection</h1>
+      </div>
+      <div class="top-actions">
+        <a href="/" class="info-link">🏠</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-wrapper">
+    <div class="detector-wrapper">
+      <section class="recorder-section">
+        <h2>Real-time Voice Analysis</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Speak naturally to analyze stress levels</p>
+        <div class="controls">
+          <button id="start" class="btn">🎙️ Start Recording</button>
+          <button id="stop" class="btn" disabled style="opacity: 0.5;">⏹️ Stop</button>
+        </div>
+        <div id="status" style="margin-top: 1rem; font-size: 1.1rem; font-weight: 600; min-height: 30px;"></div>
+        <div class="waveform-container">
+          <div id="waveform"></div>
+        </div>
+      </section>
+
+      <div id="result" style="display: none;">
+        <h3 style="margin-bottom: 1.5rem;">Analysis Results</h3>
+        <div class="results-grid">
+          <div class="result-item">
+            <div class="result-label">Stress Level</div>
+            <div class="result-value" id="stress-level">--</div>
+          </div>
+          <div class="result-item">
+            <div class="result-label">Anxiety Score</div>
+            <div class="result-value" id="anxiety-score">--</div>
+          </div>
+          <div class="result-item">
+            <div class="result-label">Confidence</div>
+            <div class="result-value" id="confidence">--</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>EEG Anxiety Detection © 2026 | Real-time Health Monitoring</p>
+  </footer>
+
+  <script src="src/js/voice.js"></script>
+</body>
+</html>

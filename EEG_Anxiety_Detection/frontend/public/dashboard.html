@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEG Anxiety Detection Dashboard</title>
+    <link rel="stylesheet" href="src/css/dashboard.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+        <div class="top-bar-content">
+            <div class="brand">
+                <span class="brand-icon">🧠</span>
+                <h1>EEG Anxiety Detector</h1>
+            </div>
+            <div class="top-actions">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <a href="/about.html" class="info-link">ℹ️</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <!-- Quick Navigation Grid -->
+        <section class="quick-nav">
+            <h2>Quick Actions</h2>
+            <div class="nav-grid">
+                <a href="/upload.html" class="nav-card upload">
+                    <div class="card-icon">📤</div>
+                    <h3>Upload Data</h3>
+                    <p>CSV Analysis</p>
+                </a>
+                <a href="/face" class="nav-card face">
+                    <div class="card-icon">👤</div>
+                    <h3>Face Detection</h3>
+                    <p>Real-time</p>
+                </a>
+                <a href="/voice" class="nav-card voice">
+                    <div class="card-icon">🎤</div>
+                    <h3>Voice Detection</h3>
+                    <p>Real-time</p>
+                </a>
+                <a href="/visualization.html" class="nav-card viz">
+                    <div class="card-icon">📊</div>
+                    <h3>Visualize</h3>
+                    <p>Data Charts</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stat-box">
+                <div class="stat-number" id="total-predictions">0</div>
+                <div class="stat-label">Total Predictions</div>
+                <div class="stat-bar"></div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="current-anxiety">--</div>
+                <div class="stat-label">Current Anxiety</div>
+                <div class="stat-bar"></div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="avg-anxiety">--</div>
+                <div class="stat-label">Average Anxiety</div>
+                <div class="stat-bar"></div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="status-indicator">●</div>
+                <div class="stat-label">System Status</div>
+                <div class="stat-bar"></div>
+            </div>
+        </section>
+
+        <!-- Latest Result -->
+        <section class="latest-result">
+            <h2>Latest Analysis</h2>
+            <div class="result-card" id="latestResultCard">
+                <div class="placeholder">
+                    <p>No analysis yet</p>
+                    <small>Start by uploading data or using face/voice detection</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity Log -->
+        <section class="activity-log">
+            <h2>Recent Activity</h2>
+            <div class="activity-list" id="activityList">
+                <div class="activity-item empty">
+                    <p>No activity yet</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>EEG Anxiety Detection System © 2026 | Real-time Health Monitoring</p>
+    </footer>
+
+    <script src="src/js/dashboard.js"></script>
+</body>
+</html>
